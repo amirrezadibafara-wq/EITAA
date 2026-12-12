@@ -1,0 +1,165 @@
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c"><meta name="description" content="سامانه ثبت و ارسال گزارش مشکلات پیام‌رسان ایتا">
+<title>سامانه گزارش مشکلات ایتا | DIBAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--orange:#e37600;--orange2:#ff9b26;--bg:#090909;--panel:#111214;--panel2:#17181b;--line:rgba(255,255,255,.09);--muted:#a5a5aa;--white:#f7f7f8;--green:#54d69a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(227,118,0,.16),transparent 34%),radial-gradient(ellipse at 0% 55%,rgba(227,118,0,.07),transparent 32%),var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(1120px,calc(100% - 34px));margin:auto;position:relative;z-index:1}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;margin-top:1px}.eitaa-logo{width:46px;height:46px;filter:drop-shadow(0 7px 17px rgba(227,118,0,.28));transition:.35s}.brand:hover .eitaa-logo{transform:rotate(-7deg) scale(1.06)}.status{display:flex;align-items:center;gap:8px;border:1px solid rgba(84,214,154,.2);background:rgba(84,214,154,.07);color:#a5f0ca;padding:8px 13px;border-radius:30px;font-size:11px}.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px rgba(84,214,154,.1);animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(84,214,154,0)}}
+.hero{padding:72px 0 46px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(227,118,0,.28);background:rgba(227,118,0,.08);color:#ffb45f;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:700}.eyebrow i{font-size:12px}.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.42;margin:19px 0 13px;font-weight:900;letter-spacing:-1.7px}.hero h1 span{color:var(--orange2);text-shadow:0 0 35px rgba(227,118,0,.22)}.hero p{color:#aaaab0;line-height:2.15;font-size:14px;max-width:590px;margin:0}.hero-art{height:280px;display:grid;place-items:center;position:relative}.orbit{width:245px;height:245px;border:1px solid rgba(227,118,0,.25);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 80px rgba(227,118,0,.07),inset 0 0 45px rgba(227,118,0,.04)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed rgba(255,255,255,.13);border-radius:50%;inset:19px;animation:spin 24s linear infinite}.orbit:after{inset:-17px;border-color:rgba(227,118,0,.18);animation-direction:reverse;animation-duration:35s}@keyframes spin{to{transform:rotate(360deg)}}.hero-mark{width:116px;height:116px;filter:drop-shadow(0 0 35px rgba(227,118,0,.42));animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}.orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange2);box-shadow:0 0 18px var(--orange);top:29px;right:28px}.orbit-label{position:absolute;bottom:5px;color:#777;font-size:10px;letter-spacing:2px;direction:ltr}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 34px}.quick-card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;min-height:75px}.quick-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;background:rgba(227,118,0,.12);color:#ffad4c;font-size:15px}.quick-card b{display:block;font-size:12px}.quick-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.form-shell{max-width:850px;margin:0 auto 80px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.11);border-radius:25px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35);position:relative}.form-shell:before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange2),transparent)}.form-head{padding:27px 30px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.form-head h2{font-size:20px;margin:0 0 5px}.form-head p{font-size:11px;color:var(--muted);margin:0}.step{color:#ffb45f;font-size:11px;border:1px solid rgba(227,118,0,.25);padding:7px 12px;border-radius:20px;white-space:nowrap}.form-body{padding:28px 30px 30px}.section-label{font-size:12px;color:#ffb45f;font-weight:800;margin:0 0 18px;display:flex;align-items:center;gap:9px}.section-label:after{content:"";height:1px;background:rgba(227,118,0,.2);flex:1}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.field.full{grid-column:1/-1}.field label{display:block;font-size:11px;color:#e6e6e8;margin:0 0 8px;font-weight:700}.required{color:#ff9b26}.control{width:100%;border:1px solid rgba(255,255,255,.1);background:#0d0e10;color:#f6f6f7;border-radius:12px;padding:13px 14px;font:inherit;font-size:12px;outline:none;transition:.25s}.control:focus{border-color:rgba(227,118,0,.72);box-shadow:0 0 0 4px rgba(227,118,0,.09);background:#111214}.control::placeholder{color:#686970}.control option{background:#17181b;color:white}textarea.control{min-height:145px;resize:vertical;line-height:2}.hint{color:#777981;font-size:10px;margin-top:7px;line-height:1.8}.counter{text-align:left;color:#73747b;font-size:10px;margin-top:5px;direction:ltr}.submit-row{display:flex;align-items:center;gap:15px;margin-top:24px;flex-wrap:wrap}.submit{border:0;border-radius:12px;padding:14px 24px;background:linear-gradient(110deg,#d86d00,#ff9b26);color:#160d04;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:11px;box-shadow:0 10px 28px rgba(227,118,0,.2);transition:.25s}.submit:hover{transform:translateY(-3px);box-shadow:0 15px 34px rgba(227,118,0,.3)}.submit:active{transform:scale(.98)}.privacy{font-size:10px;color:#85858c;line-height:1.8;display:flex;align-items:center;gap:7px}.privacy i{color:var(--green)}.notice{margin-top:20px;padding:13px 15px;border-radius:12px;border:1px solid rgba(84,214,154,.16);background:rgba(84,214,154,.045);color:#a8cdbb;font-size:10px;line-height:2}.notice i{color:var(--green);margin-left:5px}.toast{display:none;margin-top:15px;padding:12px 14px;border-radius:10px;background:rgba(227,118,0,.1);border:1px solid rgba(227,118,0,.22);font-size:11px;color:#ffd09a}.toast.show{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.progress-track{height:3px;background:rgba(255,255,255,.06);overflow:hidden}.progress-track span{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--orange),#ffbd69);transition:width .35s ease;box-shadow:0 0 14px rgba(255,155,38,.45)}
+.send-state{margin-top:18px;padding:16px;border-radius:14px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,190,65,.28);background:rgba(255,190,65,.08);color:#ffe0a0;animation:fade .3s ease}
+.send-state[hidden]{display:none}
+.state-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,190,65,.13);font-size:17px}
+.send-state strong{display:block;font-size:12px}.send-state p{margin:4px 0 0;font-size:10px;line-height:1.8;color:#c7b68f}
+.send-state.success{border-color:rgba(84,214,154,.28);background:rgba(84,214,154,.08);color:#a9f1cb}
+.send-state.success .state-icon{background:rgba(84,214,154,.14);color:#65dfa5}
+.send-state.success p{color:#a8cdbb}
+.send-state.error{border-color:rgba(255,110,110,.3);background:rgba(255,80,80,.08);color:#ffb2b2}
+.send-state.error .state-icon{background:rgba(255,80,80,.14);color:#ff8d8d}
+.submit:disabled{opacity:.65;cursor:wait;transform:none}
+footer{border-top:1px solid var(--line);padding:23px 0 30px;text-align:center;color:#999;font-size:11px}.footer-mark{display:inline-flex;align-items:center;gap:8px;color:#ddd}.footer-mark:before,.footer-mark:after{content:"";height:1px;width:35px;background:linear-gradient(90deg,transparent,rgba(227,118,0,.6))}.footer-mark:after{transform:rotate(180deg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:49px 0 25px;text-align:center;gap:10px}.hero p{margin:auto}.hero-art{height:225px;grid-row:1}.orbit{width:190px;height:190px}.hero-mark{width:90px;height:90px}.quick{grid-template-columns:1fr;gap:9px}.quick-card{min-height:65px}.form-head{padding:22px 19px}.form-body{padding:22px 18px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.status{font-size:10px;padding:7px 10px}.brand{font-size:15px}.eitaa-logo{width:41px;height:41px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">
+    <svg class="eitaa-logo" viewBox="0 0 24 24" role="img" aria-label="لوگوی ایتا" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#E37600"></rect><path fill="#fff" d="M5.968 23.942a6.624 6.624 0 0 1-2.332-.83c-1.62-.929-2.829-2.593-3.217-4.426-.151-.717-.17-1.623-.15-7.207C.288 5.47.274 5.78.56 4.79c.142-.493.537-1.34.823-1.767C2.438 1.453 3.99.445 5.913.08c.384-.073.94-.08 6.056-.08 6.251 0 6.045-.009 7.066.314a6.807 6.807 0 0 1 4.314 4.184c.33.937.346 1.087.369 3.555l.02 2.23-.391.268c-.558.381-1.29 1.06-2.316 2.15-1.182 1.256-2.376 2.42-2.982 2.907-1.309 1.051-2.508 1.651-3.726 1.864-.634.11-1.682.067-2.302-.095-.553-.144-.517-.168-.726.464a6.355 6.355 0 0 0-.318 1.546l-.031.407-.146-.03c-1.215-.241-2.419-1.285-2.884-2.5a3.583 3.583 0 0 1-.26-1.219l-.016-.34-.309-.284c-.644-.59-1.063-1.312-1.195-2.061-.212-1.193.34-2.542 1.538-3.756 1.264-1.283 3.127-2.29 4.953-2.68.658-.14 1.818-.177 2.403-.075 1.138.198 2.067.773 2.645 1.639.182.271.195.31.177.555a.812.812 0 0 1-.183.493c-.465.651-1.848 1.348-3.336 1.68-2.625.585-4.294-.142-4.033-1.759.026-.163.04-.304.031-.313-.032-.032-.293.104-.575.3-.479.334-.903.984-1.05 1.607-.036.156-.05.406-.034.65.02.331.053.454.192.736.092.186.275.45.408.589l.24.251-.096.122a4.845 4.845 0 0 0-.677 1.217 3.635 3.635 0 0 0-.105 1.815c.103.461.421 1.095.739 1.468.242.285.797.764.886.764.024 0 .044-.048.044-.106.001-.23.184-.973.326-1.327.423-1.058 1.351-1.96 2.82-2.74.245-.13.952-.47 1.572-.757 1.36-.63 2.103-1.015 2.511-1.305 1.176-.833 1.903-2.065 2.14-3.625.086-.57.086-1.634 0-2.207-.368-2.438-2.195-4.096-4.818-4.37-2.925-.307-6.648 1.953-8.942 5.427-1.116 1.69-1.87 3.565-2.187 5.443-.123.728-.169 2.08-.093 2.75.193 1.704.822 3.078 1.903 4.156a6.531 6.531 0 0 0 1.87 1.313c2.368 1.13 4.99 1.155 7.295.071.996-.469 1.974-1.196 3.023-2.25 1.02-1.025 1.71-1.88 3.592-4.458 1.04-1.423 1.864-2.368 2.272-2.605l.15-.086-.019 3.091c-.018 2.993-.022 3.107-.123 3.561-.6 2.678-2.54 4.636-5.195 5.242l-.468.107-5.775.01c-4.734.008-5.85-.002-6.19-.056z" transform="translate(0 0) scale(1)"></path></svg>
+    <div>DIBAG <small>سامانه دریافت گزارش کاربران ایتا</small></div>
+  </div>
+  <div class="status"><span class="pulse"></span> آماده دریافت گزارش</div>
+</header>
+<section class="hero">
+  <div>
+    <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> صدای شما، برای تجربه بهتر</div>
+    <h1>مشکلت رو بگو؛<br><span>با دقت بررسیش می‌کنیم.</span></h1>
+    <p>اگر هنگام استفاده از پیام‌رسان ایتا با خطا، اختلال یا قابلیت ناقصی روبه‌رو شده‌اید، گزارش خود را در این سامانه ثبت کنید. توضیحات شما به فرم بررسی مشکلات ارسال می‌شود.</p>
+  </div>
+  <div class="hero-art"><div class="orbit"><span class="orbit-dot"></span>
+    <svg class="hero-mark" viewBox="0 0 24 24" role="img" aria-label="نشان ایتا" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#E37600"></rect><path fill="#fff" d="M5.968 23.942a6.624 6.624 0 0 1-2.332-.83c-1.62-.929-2.829-2.593-3.217-4.426-.151-.717-.17-1.623-.15-7.207C.288 5.47.274 5.78.56 4.79c.142-.493.537-1.34.823-1.767C2.438 1.453 3.99.445 5.913.08c.384-.073.94-.08 6.056-.08 6.251 0 6.045-.009 7.066.314a6.807 6.807 0 0 1 4.314 4.184c.33.937.346 1.087.369 3.555l.02 2.23-.391.268c-.558.381-1.29 1.06-2.316 2.15-1.182 1.256-2.376 2.42-2.982 2.907-1.309 1.051-2.508 1.651-3.726 1.864-.634.11-1.682.067-2.302-.095-.553-.144-.517-.168-.726.464a6.355 6.355 0 0 1-.318 1.546l-.031.407-.146-.03c-1.215-.241-2.419-1.285-2.884-2.5a3.583 3.583 0 0 1-.26-1.219l-.016-.34-.309-.284c-.644-.59-1.063-1.312-1.195-2.061-.212-1.193.34-2.542 1.538-3.756 1.264-1.283 3.127-2.29 4.953-2.68.658-.14 1.818-.177 2.403-.075 1.138.198 2.067.773 2.645 1.639.182.271.195.31.177.555a.812.812 0 0 1-.183.493c-.465.651-1.848 1.348-3.336 1.68-2.625.585-4.294-.142-4.033-1.759.026-.163.04-.304.031-.313-.032-.032-.293.104-.575.3-.479.334-.903.984-1.05 1.607-.036.156-.05.406-.034.65.02.331.053.454.192.736.092.186.275.45.408.589l.24.251-.096.122a4.845 4.845 0 0 0-.677 1.217 3.635 3.635 0 0 0-.105 1.815c.103.461.421 1.095.739 1.468.242.285.797.764.886.764.024 0 .044-.048.044-.106.001-.23.184-.973.326-1.327.423-1.058 1.351-1.96 2.82-2.74.245-.13.952-.47 1.572-.757 1.36-.63 2.103-1.015 2.511-1.305 1.176-.833 1.903-2.065 2.14-3.625.086-.57.086-1.634 0-2.207-.368-2.438-2.195-4.096-4.818-4.37-2.925-.307-6.648 1.953-8.942 5.427-1.116 1.69-1.87 3.565-2.187 5.443-.123.728-.169 2.08-.093 2.75.193 1.704.822 3.078 1.903 4.156a6.531 6.531 0 0 1 1.87 1.313c2.368 1.13 4.99 1.155 7.295.071.996-.469 1.974-1.196 3.023-2.25 1.02-1.025 1.71-1.88 3.592-4.458 1.04-1.423 1.864-2.368 2.272-2.605l.15-.086-.019 3.091c-.018 2.993-.022 3.107-.123 3.561-.6 2.678-2.54 4.636-5.195 5.242l-.468.107-5.775.01c-4.734.008-5.85-.002-6.19-.056z"></path></svg>
+    <div class="orbit-label">EITAA • USER REPORTS</div></div></div>
+</section>
+<section class="quick" aria-label="راهنمای ثبت گزارش">
+  <div class="quick-card"><div class="quick-icon"><i class="fa-solid fa-list-check"></i></div><div><b>دسته‌بندی دقیق</b><small>موضوع مرتبط با مشکل را انتخاب کنید</small></div></div>
+  <div class="quick-card"><div class="quick-icon"><i class="fa-solid fa-pen-to-square"></i></div><div><b>شرح کامل اتفاق</b><small>جزئیات خطا را واضح بنویسید</small></div></div>
+  <div class="quick-card"><div class="quick-icon"><i class="fa-solid fa-paper-plane"></i></div><div><b>ارسال گزارش</b><small>اطلاعات به فرم ثبت پاسخ ارسال می‌شود</small></div></div>
+</section>
+<section class="form-shell" id="report">
+  <div class="form-head"><div><h2>ثبت گزارش جدید</h2><p>لطفاً اطلاعات را با دقت و به‌درستی تکمیل کنید.</p></div><span class="step" id="stepBadge"><i class="fa-solid fa-circle-dot"></i> مرحله ۱ از ۲</span></div>
+  <div class="progress-track" aria-label="مراحل ثبت گزارش"><span id="progressBar"></span></div>
+  <div class="form-body">
+    <div class="section-label"><i class="fa-solid fa-user-pen"></i> اطلاعات و جزئیات گزارش</div>
+    <form id="reportForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfPiKSs5nJ7qsy5uvP5zQGo5UqEwSsVnWeAYeGPaj6p2kSMtg/formResponse" method="POST" target="googleFormFrame" accept-charset="UTF-8">
+      <div class="fields">
+        <div class="field"><label for="fullname">نام و نام خانوادگی <span class="required">*</span></label><input class="control" id="fullname" name="entry.178690320" placeholder="نام خود را وارد کنید" required="" maxlength="100"></div>
+        <div class="field"><label for="username">شناسه ایتا <span class="required">*</span></label><input class="control" id="username" name="entry.60000280" placeholder="مثلاً @username" maxlength="80" required="" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label for="category">دسته‌بندی مشکل <span class="required">*</span></label><select class="control" id="category" name="entry.644161580" required=""><option value="" disabled="" selected="">یک دسته‌بندی انتخاب کنید</option><option>مشکلات ورود و ثبت‌نام</option><option>مشکلات حساب کاربری و پروفایل</option><option>مشکلات ارسال و دریافت پیام</option><option>مشکلات کانال‌ها و گروه‌ها</option><option>مشکلات تماس صوتی و تصویری</option><option>مشکلات ارسال عکس، فیلم و فایل</option><option>مشکلات اعلان‌ها و نوتیفیکیشن</option><option>مشکلات اتصال و سرعت برنامه</option><option>مشکلات نسخه وب ایتا</option><option>مشکلات نسخه ویندوز</option><option>مشکلات رابط کاربری و طراحی</option><option>مشکلات امنیت و حریم خصوصی</option><option>مشکلات جست‌وجو</option><option>مشکلات ربات‌ها و امکانات جانبی</option><option>پیشنهاد قابلیت جدید</option><option>سایر موارد</option></select></div>
+        <div class="field"><label for="title">عنوان گزارش <span class="required">*</span></label><input class="control" id="title" name="entry.1982310674" placeholder="مثلاً مشکل در ارسال پیام" required="" maxlength="120"></div>
+        <div class="field full"><label for="details">توضیح کامل مشکل <span class="required">*</span></label><textarea class="control" id="details" name="entry.1936790832" placeholder="چه اتفاقی افتاده؟ هنگام انجام چه کاری این مشکل رخ می‌دهد؟ از چه زمانی شروع شده و چه پیامی نمایش داده می‌شود؟" required="" minlength="15" maxlength="2500"></textarea><div class="counter"><span id="count">0</span> / 2500</div><div class="hint">تا جای ممکن مرحله‌به‌مرحله توضیح دهید تا بررسی گزارش آسان‌تر شود.</div></div>
+        <div class="field full"><label for="device">نوع دستگاه <span class="required">*</span></label><select class="control" id="device" name="entry.1694676376" required=""><option value="" disabled="" selected="">دستگاه مورد استفاده را انتخاب کنید</option><option>گوشی اندروید</option><option>گوشی آیفون (iOS)</option><option>کامپیوتر یا لپ‌تاپ ویندوز</option><option>نسخه وب ایتا (مرورگر)</option><option>تبلت</option><option>سایر موارد</option></select></div>
+      </div>
+      <div class="submit-row"><button class="submit" id="submitBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> ارسال گزارش <i class="fa-solid fa-arrow-left"></i></button><div class="privacy"><i class="fa-solid fa-lock"></i> شناسه ایتا برای پیگیری گزارش الزامی است.</div></div>
+      <div class="notice"><i class="fa-solid fa-circle-info"></i> پس از ارسال، وضعیت در همین صفحه نمایش داده می‌شود. در صورت موفقیت، فرم به‌طور خودکار پاک و آماده ثبت گزارش بعدی خواهد شد.</div>
+      <div class="send-state" id="sendState" role="status" aria-live="polite" hidden="">
+        <span class="state-icon" id="stateIcon"><i class="fa-solid fa-clock"></i></span>
+        <div><strong id="stateTitle">پاسخ شما در حال ارسال است...</strong><p id="stateText">لطفاً چند لحظه صبر کنید و صفحه را نبندید.</p></div>
+      </div>
+    </form>
+  </div>
+</section>
+<footer><span class="footer-mark">ساخته شده توسط دیباگ</span></footer>
+</div>
+<iframe name="googleFormFrame" id="googleFormFrame" title="ارسال گزارش" style="display:none" aria-hidden="true"></iframe>
+<script>
+const form = document.getElementById('reportForm');
+const details = document.getElementById('details');
+const count = document.getElementById('count');
+const frame = document.getElementById('googleFormFrame');
+const state = document.getElementById('sendState');
+const stateTitle = document.getElementById('stateTitle');
+const stateText = document.getElementById('stateText');
+const stateIcon = document.getElementById('stateIcon');
+const submitBtn = document.getElementById('submitBtn');
+const stepBadge = document.getElementById('stepBadge');
+const progressBar = document.getElementById('progressBar');
+let sending = false;
+let frameReady = false;
+let responseTimer = null;
+
+details.addEventListener('input', () => count.textContent = details.value.length);
+
+// Ignore the iframe's initial about:blank load. The next load is the Google Forms response.
+frame.addEventListener('load', () => {
+  if (!frameReady) { frameReady = true; return; }
+  if (!sending) return;
+  clearTimeout(responseTimer);
+  showSuccess();
+});
+
+function showSending() {
+  state.hidden = false;
+  state.className = 'send-state';
+  stateIcon.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  stateTitle.textContent = 'پاسخ شما در حال ارسال است...';
+  stateText.textContent = 'لطفاً چند لحظه صبر کنید و صفحه را نبندید.';
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال ارسال...';
+  stepBadge.innerHTML = '<i class="fa-solid fa-clock"></i> مرحله ۲ از ۲';
+  progressBar.style.width = '82%';
+}
+
+function showSuccess() {
+  sending = false;
+  form.reset();
+  count.textContent = '0';
+  state.hidden = false;
+  state.className = 'send-state success';
+  stateIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+  stateTitle.textContent = 'خیلی ممنون از بازخورد شما!';
+  stateText.textContent = 'پاسخ شما ثبت شده است. فرم پاک شد و آماده ثبت گزارش جدید است.';
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ارسال گزارش <i class="fa-solid fa-arrow-left"></i>';
+  stepBadge.innerHTML = '<i class="fa-solid fa-check"></i> ثبت شد';
+  progressBar.style.width = '100%';
+  form.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(() => {
+    state.hidden = true;
+    state.className = 'send-state';
+    stepBadge.innerHTML = '<i class="fa-solid fa-circle-dot"></i> مرحله ۱ از ۲';
+    progressBar.style.width = '50%';
+  }, 6500);
+}
+
+function showError() {
+  sending = false;
+  state.hidden = false;
+  state.className = 'send-state error';
+  stateIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+  stateTitle.textContent = 'ارسال پاسخ تأیید نشد';
+  stateText.textContent = 'اتصال اینترنت و اطلاعات فرم را بررسی کنید و دوباره تلاش کنید. اگر پاسخ ثبت شده، دوباره ارسال نکنید.';
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> تلاش دوباره';
+  stepBadge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> نیاز به بررسی';
+  progressBar.style.width = '50%';
+}
+
+form.addEventListener('submit', function(e) {
+  if (!form.reportValidity()) { e.preventDefault(); return; }
+  if (sending) { e.preventDefault(); return; }
+  sending = true;
+  showSending();
+  // Safety timeout: do not claim success if Google's response never arrives.
+  responseTimer = setTimeout(showError, 20000);
+});
+</script>
+
+</body></html>
